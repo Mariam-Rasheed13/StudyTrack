@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= title %> | StudyTrack
+    </title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+</head>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+        <main class="assignments-container">
+
+            <h1>My Assignments</h1>
+
+            <p>View and manage all your assignments in one place.</p>
+
+            <a href="/assignments/new" class="add-button">
+                + Add Assignment
+            </a>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Assignment</th>
+                        <th>Course</th>
+                        <th>Due Date</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% if (assignments.length> 0) { %>
+
+                        <% assignments.forEach(function(assignment) { %>
+                            <tr>
+                                <td>
+                                    <strong>
+                                        <%= assignment.title %>
+                                    </strong>
+                                    <p>
+                                        <%= assignment.description %>
+                                    </p>
+                                </td>
+
+                                <td>
+                                    <%= assignment.course %>
+                                </td>
+
+                                <td>
+                                    <%= assignment.dueDate.toLocaleDateString() %>
+                                </td>
+
+                                <td>
+                                    <%= assignment.priority %>
+                                </td>
+
+                                <td>
+                                    <%= assignment.status %>
+                                </td>
+
+                                <td>
+                                    <a href="/assignments/<%= assignment._id %>/edit">
+                                        Edit
+                                    </a>
+
+                                    <button type="button">
+                                        Delete
+                                    </button>
+                                </td>
+                            </tr>
+                            <% }); %>
+
+                                <% } else { %>
+
+                                    <tr>
+                                        <td colspan="6">
+                                            No assignments have been added yet.
+                                        </td>
+                                    </tr>
+
+                                    <% } %>
+                </tbody>
+            </table>
+
+        </main>
+
+        <%- include('../partials/footer') %>
+
+</body>
+
+</html>
