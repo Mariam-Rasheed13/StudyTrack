@@ -20,7 +20,7 @@
 
             <p>Enter your assignment details below.</p>
 
-            <form action="/assignments" method="POST">
+            <form action="/assignments" method="POST" class="assignment-form">
 
                 <label for="title">Assignment Title</label>
                 <input type="text" id="title" name="title" required>
@@ -35,9 +35,10 @@
                 <input type="date" id="dueDate" name="dueDate" required>
 
                 <label for="priority">Priority</label>
-                <select id="priority" name="priority">
+                <select id="priority" name="priority" required>
+                    <option value="" disabled selected>Select priority</option>
                     <option value="Low">Low</option>
-                    <option value="Medium" selected>Medium</option>
+                    <option value="Medium">Medium</option>
                     <option value="High">High</option>
                 </select>
 
@@ -48,9 +49,9 @@
                     <option value="Completed">Completed</option>
                 </select>
 
-                <button type="submit">Save Assignment</button>
+                <button type="submit" class="form-submit">Save Assignment</button>
 
-                <a href="/assignments">Cancel</a>
+                <a href="/assignments" class="cancel-link">Cancel</a>
 
             </form>
 

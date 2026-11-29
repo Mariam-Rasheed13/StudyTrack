@@ -22,7 +22,7 @@
 
             <p>Update your assignment details below.</p>
 
-            <form action="/assignments/<%= assignment._id %>/edit" method="POST">
+            <form action="/assignments/<%= assignment._id %>/edit" method="POST" class="assignment-form">
 
                 <label for="title">Assignment Title</label>
                 <input type="text" id="title" name="title" value="<%= assignment.title %>" required>
@@ -71,9 +71,9 @@
 
                 </select>
 
-                <button type="submit">Update Assignment</button>
+                <button type="submit" class="form-submit">Update Assignment</button>
 
-                <a href="/assignments">Cancel</a>
+                <a href="/assignments" class="cancel-link">Cancel</a>
 
             </form>
 

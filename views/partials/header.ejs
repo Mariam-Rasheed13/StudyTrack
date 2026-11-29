@@ -4,9 +4,10 @@
     <h1 class="site-logo">📚 StudyTrack</h1>
 
     <div class="nav-links">
-      <a href="/">Home</a>
-      <a href="/assignments">Assignments</a>
-      <a href="/assignments/new">Add Assignment</a>
+      <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Home</a>
+      <a href="/assignments"
+        class="<%= currentPath === '/assignments' || (currentPath.startsWith('/assignments/') && currentPath !== '/assignments/new') ? 'active' : '' %>">Assignments</a>
+      <a href="/assignments/new" class="<%= currentPath === '/assignments/new' ? 'active' : '' %>">Add Assignment</a>
     </div>
 
   </nav>

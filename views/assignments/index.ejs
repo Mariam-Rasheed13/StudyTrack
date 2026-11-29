@@ -24,96 +24,104 @@
                 + Add Assignment
             </a>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Assignment</th>
-                        <th>Course</th>
-                        <th>Due Date</th>
-                        <th>Priority</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Assignment</th>
+                            <th>Course</th>
+                            <th>Due Date</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
 
-                <tbody>
-                    <% if (assignments.length> 0) { %>
+                    <tbody>
+                        <% if (assignments.length> 0) { %>
+                            <!-- Loop through and display all assignments retrieved from MongoDB. -->
+                            <% assignments.forEach(function(assignment) { %>
+                                <tr>
+                                    <td data-label="Assignment">
+                                        <strong>
+                                            <%= assignment.title %>
+                                        </strong>
+                                        <p>
+                                            <%= assignment.description %>
+                                        </p>
+                                    </td>
 
-                        <% assignments.forEach(function(assignment) { %>
-                            <tr>
-                                <td>
-                                    <strong>
-                                        <%= assignment.title %>
-                                    </strong>
-                                    <p>
-                                        <%= assignment.description %>
-                                    </p>
-                                </td>
+                                    <td data-label="Course">
+                                        <%= assignment.course %>
+                                    </td>
 
-                                <td>
-                                    <%= assignment.course %>
-                                </td>
+                                    <td data-label="Due Date">
+                                        <%= assignment.dueDate.toLocaleDateString() %>
+                                    </td>
 
-                                <td>
-                                    <%= assignment.dueDate.toLocaleDateString() %>
-                                </td>
+                                    <td data-label="Priority">
+                                        <span class="priority-badge priority-<%= assignment.priority.toLowerCase() %>">
+                                            <%= assignment.priority %>
+                                        </span>
+                                    </td>
 
-                                <td>
-                                    <%= assignment.priority %>
-                                </td>
+                                    <td data-label="Status">
+                                        <span
+                                            class="status-badge status-<%= assignment.status.toLowerCase().replace(' ', '-') %>">
+                                            <%= assignment.status %>
+                                        </span>
+                                    </td>
 
-                                <td>
-                                    <%= assignment.status %>
-                                </td>
+                                    <td data-label="Actions">
+                                        <a href="/assignments/<%= assignment._id %>/edit" class="edit-button">
+                                            Edit
+                                        </a>
 
-                                <td>
-                                    <a href="/assignments/<%= assignment._id %>/edit">
-                                        Edit
-                                    </a>
+                                        <form action="/assignments/<%= assignment._id %>/delete" method="POST"
+                                            class="delete-form">
 
-                                    <form action="/assignments/<%= assignment._id %>/delete" method="POST">
-
-                                        <button type="button"
-                                            onclick="document.getElementById('delete-dialog-<%= assignment._id %>').showModal()">
-                                            Delete
-                                        </button>
-
-                                        <dialog id="delete-dialog-<%= assignment._id %>">
-
-                                            <h2>Confirm Deletion</h2>
-
-                                            <p>
-                                                Are you sure you want to delete this assignment?
-                                                This action cannot be undone.
-                                            </p>
-
-                                            <button type="button"
-                                                onclick="document.getElementById('delete-dialog-<%= assignment._id %>').close()">
-                                                Cancel
+                                            <button type="button" class="delete-button"
+                                                onclick="document.getElementById('delete-dialog-<%= assignment._id %>').showModal()">
+                                                Delete
                                             </button>
+                                            <!-- Show a confirmation dialog before permanently deleting an assignment. -->
+                                            <dialog id="delete-dialog-<%= assignment._id %>">
 
-                                            <button type="submit">
-                                                Delete Assignment
-                                            </button>
+                                                <h2>Confirm Deletion</h2>
 
-                                        </dialog>
+                                                <p>
+                                                    Are you sure you want to delete this assignment?
+                                                    This action cannot be undone.
+                                                </p>
 
-                                    </form>
-                                </td>
-                            </tr>
-                            <% }); %>
+                                                <button type="button" class="cancel-button"
+                                                    onclick="document.getElementById('delete-dialog-<%= assignment._id %>').close()">
+                                                    Cancel
+                                                </button>
 
-                                <% } else { %>
+                                                <button type="submit" class="confirm-delete-button">
+                                                    Delete Assignment
+                                                </button>
 
-                                    <tr>
-                                        <td colspan="6">
-                                            No assignments have been added yet.
-                                        </td>
-                                    </tr>
+                                            </dialog>
 
-                                    <% } %>
-                </tbody>
-            </table>
+                                        </form>
+                                    </td>
+                                </tr>
+                                <% }); %>
+
+                                    <% } else { %>
+                                        <!-- Display a message when there are no assignments in the collection. -->
+                                        <tr>
+                                            <td colspan="6">
+                                                No assignments have been added yet.
+                                            </td>
+                                        </tr>
+
+                                        <% } %>
+                    </tbody>
+                </table>
+            </div>
 
         </main>
 

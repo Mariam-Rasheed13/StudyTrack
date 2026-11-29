@@ -5,7 +5,6 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
 var indexRouter = require('./routes/index');
-var usersRouter = require('./routes/users');
 var assignmentsRouter = require('./routes/assignments');
 
 var app = express();
@@ -20,8 +19,13 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Make the current page URL available to EJS views.
+app.use(function (req, res, next) {
+  res.locals.currentPath = req.path;
+  next();
+});
+
 app.use('/', indexRouter);
-app.use('/users', usersRouter);
 app.use('/assignments', assignmentsRouter);
 
 // catch 404 and forward to error handler

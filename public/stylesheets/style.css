@@ -1,24 +1,694 @@
-/* Delete confirmation modal */
-dialog {
+/* GENERAL WEBSITE STYLING */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #DCEBFA 0%, #D4E9F8 55%, #D9F0F3 100%);
+  color: #506783;
+  line-height: 1.6;
+}
+
+/* HEADER AND NAVIGATION */
+
+.site-header {
+  background: linear-gradient(110deg, #c0d0e6, #aac8eb, #cce0fa);
+  border-bottom: 1px solid #9FB4CE;
+  padding: 18px 6%;
+  box-shadow: 0 3px 12px rgba(75, 91, 125, 0.10);
+}
+
+.navbar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 20px;
+}
+
+.site-logo {
+  margin: 0;
+  color: #344F70;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.nav-links {
+  text-align: right;
+}
+
+.nav-links a {
+  display: inline-block;
+  margin-left: 25px;
+  color: #465D7A;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:visited {
+  color: #465D7A;
+}
+
+.nav-links a:hover,
+.nav-links a:focus {
+  color: #344F70;
+}
+
+.nav-links a.active {
+  color: #344F70;
+  font-weight: 700;
+}
+
+/* HOME AND ADD ASSIGNMENT BUTTON LINKS */
+
+.primary-button,
+.add-button {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #6485AA;
+  color: #FFFFFF;
+  text-decoration: none;
+  border: 1px solid #6485AA;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(91, 117, 155, 0.16);
+  transition: background 0.2s ease, box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.primary-button:link,
+.add-button:link,
+.primary-button:visited,
+.add-button:visited {
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.primary-button:hover,
+.add-button:hover {
+  background: #526F91;
+  border-color: #526F91;
+  color: #FFFFFF;
+  text-decoration: none;
+  box-shadow: 0 5px 12px rgba(91, 117, 155, 0.22);
+  transform: translateY(-2px);
+}
+
+.primary-button:active,
+.add-button:active {
+  transform: translateY(0);
+}
+
+.primary-button:focus,
+.add-button:focus {
+  color: #FFFFFF;
+  outline: 3px solid #B9DDF7;
+  outline-offset: 3px;
+}
+
+/* HOME PAGE */
+
+.home-container {
+  width: 90%;
+  max-width: 900px;
+  margin: 65px auto;
+  padding: 55px 35px;
+  text-align: center;
+  background: #cde1fb;
+  border: 1px solid #9ec6ec;
+  border-radius: 18px;
+  box-shadow: 0 6px 22px rgba(75, 91, 125, 0.12);
+}
+
+.home-container h1 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #344F70;
+  font-size: 42px;
+  font-weight: 700;
+}
+
+.home-container p {
+  color: #506783;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.home-container .primary-button {
+  margin-top: 25px;
+  padding: 14px 32px;
+  font-size: 16px;
+}
+
+/* Homepage feature layout */
+.home-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 30px 0;
+  text-align: center;
+}
+
+.home-features h2 {
+  font-size: 30px;
+  margin: 0 0 8px;
+}
+
+.home-features h3 {
+  font-size: 18px;
+  margin: 0 0 5px;
+}
+
+.home-features p {
+  font-size: 14px;
+  margin: 0;
+}
+
+/* ASSIGNMENTS PAGE */
+
+.assignments-container {
+  width: 92%;
+  max-width: 1150px;
+  margin: 45px auto;
+}
+
+.assignments-container h1,
+.form-container h1 {
+  margin-top: 0;
+  color: #344F70;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.assignments-container>p,
+.form-container>p {
+  color: #506783;
+}
+
+.add-button {
+  margin: 15px 0 22px;
+}
+
+/* ASSIGNMENTS TABLE */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: #EFF7FF;
+  border: 1px solid #9ec6ec;
+  border-radius: 13px;
+  box-shadow: 0 5px 17px rgba(75, 91, 125, 0.10);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 15px;
+  border-bottom: 1px solid #9ec6ec;
+  vertical-align: middle;
+}
+
+th {
+  background: #cde1fb;
+  color: #344F70;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+td {
+  background-color: #F1F6FC;
+  color: #506783;
+  font-size: 14px;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover td {
+  background-color: #F1F6FC;
+}
+
+td strong {
+  color: #344F70;
+  font-weight: 600;
+}
+
+td p {
+  margin: 5px 0 0;
+  color: #718096;
+}
+
+/* PRIORITY AND STATUS LABELS */
+
+.priority-badge,
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.priority-low {
+  background-color: #DDEFE5;
+  color: #47765B;
+}
+
+.priority-medium {
+  background-color: #F5EACD;
+  color: #94733B;
+}
+
+.priority-high {
+  background-color: #F2DDE2;
+  color: #A45F70;
+}
+
+.status-not-started {
+  background-color: #E3E8F0;
+  color: #5D6C82;
+}
+
+.status-in-progress {
+  background-color: #DCE8F7;
+  color: #54749E;
+}
+
+.status-completed {
+  background-color: #DDEFE5;
+  color: #47765B;
+}
+
+/* EDIT AND DELETE BUTTONS */
+
+.edit-button,
+.delete-button {
+  display: inline-block;
+  width: 76px;
+  height: 36px;
+  line-height: 36px;
+  padding: 0;
   border: none;
-  border-radius: 12px;
+  border-radius: 7px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.edit-button,
+.delete-button {
+  background-color: #6485AA;
+  color: #FFFFFF;
+}
+
+.edit-button:visited {
+  color: #FFFFFF;
+}
+
+.edit-button:hover,
+.delete-button:hover {
+  background-color: #526F91;
+  color: #FFFFFF;
+}
+
+.delete-form {
+  display: inline-block;
+  margin: 8px 0 0 0;
+}
+
+/* DELETE CONFIRMATION MODAL */
+
+dialog {
+  border: 1px solid #C5D6E9;
+  border-radius: 14px;
   padding: 25px;
   max-width: 400px;
   width: 90%;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  background: #D5E3F3;
+  box-shadow: 0 8px 25px rgba(75, 91, 125, 0.20);
+  color: #506783;
 }
 
 dialog::backdrop {
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(49, 62, 86, 0.48);
 }
 
 dialog h2 {
   margin-top: 0;
+  color: #344F70;
+}
+
+dialog p {
+  margin-bottom: 22px;
+  color: #506783;
 }
 
 dialog button {
   padding: 10px 16px;
   border: none;
-  border-radius: 6px;
+  border-radius: 7px;
   cursor: pointer;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-weight: 600;
+}
+
+/* CANCEL AND CONFIRM DELETE BUTTONS */
+
+.cancel-button,
+.confirm-delete-button {
+  background-color: #6485AA;
+  color: #FFFFFF;
+}
+
+.cancel-button:hover,
+.confirm-delete-button:hover {
+  background-color: #526F91;
+}
+
+.confirm-delete-button {
+  margin-left: 8px;
+}
+
+/* ADD AND EDIT ASSIGNMENT FORMS */
+
+.form-container {
+  width: 90%;
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 32px;
+  background: #cde1fb;
+  border: 1px solid #9ec6ec;
+  border-radius: 18px;
+  box-shadow: 0 6px 22px rgba(75, 91, 125, 0.12);
+}
+
+.assignment-form {
+  margin-top: 25px;
+}
+
+.assignment-form label {
+  display: block;
+  margin: 16px 0 6px;
+  color: #506783;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.assignment-form input,
+.assignment-form textarea,
+.assignment-form select {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #9ec6ec;
+  border-radius: 8px;
+  background-color: #F2F8FE;
+  color: #465B78;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+.assignment-form input:focus,
+.assignment-form textarea:focus,
+.assignment-form select:focus {
+  outline: 2px solid #B9DDF7;
+  border-color: #6485AA;
+  background-color: #FFFFFF;
+}
+
+.assignment-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* SAVE AND CANCEL BUTTONS */
+
+.assignment-form button,
+.cancel-link {
+  display: inline-block;
+  width: 165px;
+  height: 44px;
+  line-height: 42px;
+  margin-top: 25px;
+  padding: 0;
+  border: 1px solid #6485AA;
+  border-radius: 8px;
+  background-color: #6485AA;
+  color: #FFFFFF;
+  text-align: center;
+  text-decoration: none;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.assignment-form button:hover,
+.cancel-link:hover {
+  background-color: #526F91;
+  border-color: #526F91;
+  color: #FFFFFF;
+}
+
+.cancel-link:visited {
+  color: #FFFFFF;
+}
+
+/* FOOTER */
+
+.site-footer {
+  padding: 20px;
+  background: linear-gradient(110deg, #c0d0e6, #aac8eb, #cce0fa);
+  border-top: 1px solid #9FB4CE;
+  color: #465D7A;
+  text-align: center;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
+/* TABLET RESPONSIVE DESIGN */
+
+@media screen and (min-width: 481px) and (max-width: 959px) {
+
+  .site-header {
+    padding: 16px 4%;
+  }
+
+  .site-logo {
+    font-size: 22px;
+  }
+
+  .nav-links a {
+    margin-left: 14px;
+    font-size: 14px;
+  }
+
+  .assignments-container {
+    width: 95%;
+    margin: 35px auto;
+  }
+
+  th,
+  td {
+    padding: 12px 9px;
+  }
+
+  .form-container {
+    width: 85%;
+  }
+
+}
+
+/* PHONE RESPONSIVE DESIGN */
+
+@media screen and (max-width: 480px) {
+
+  .site-header {
+    padding: 15px;
+  }
+
+  .navbar {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .site-logo {
+    font-size: 22px;
+  }
+
+  .nav-links {
+    text-align: center;
+  }
+
+  .nav-links a {
+    margin: 5px 8px;
+    font-size: 13px;
+  }
+
+  .home-container {
+    width: 92%;
+    margin: 35px auto;
+    padding: 35px 20px;
+  }
+
+  .home-container h1 {
+    font-size: 28px;
+  }
+
+  .home-container p {
+    font-size: 15px;
+  }
+
+  .home-container .primary-button {
+    padding: 12px 24px;
+    font-size: 15px;
+  }
+
+  .home-features {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .assignments-container {
+    width: 94%;
+    margin: 30px auto;
+  }
+
+  .assignments-container h1 {
+    font-size: 25px;
+  }
+
+  /* Phone ASSIGNMENTS TABLE */
+
+  .table-wrapper {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  table,
+  tbody {
+    display: block;
+    width: 100%;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tbody tr {
+    display: block;
+    width: 100%;
+    margin-bottom: 18px;
+    padding: 10px 15px;
+    background: #EFF7FF;
+    border: 1px solid #9ec6ec;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(75, 91, 125, 0.10);
+  }
+
+  tbody td {
+    display: grid;
+    grid-template-columns: 95px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 11px 0;
+    border-bottom: 1px solid #9ec6ec;
+    font-size: 13px;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  tbody td::before {
+    content: attr(data-label);
+    display: block;
+    color: #344F70;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  tbody td p {
+    grid-column: 2;
+    margin: 5px 0 0;
+  }
+
+  /* ACTIONS */
+
+  tbody td:last-child {
+    display: block;
+    border-bottom: none;
+  }
+
+  tbody td:last-child::before {
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .delete-form {
+    display: inline-block;
+    margin: 0 0 0 6px;
+  }
+
+  .edit-button,
+  .delete-button {
+    width: 76px;
+  }
+
+  /* ADD AND EDIT FORMS */
+
+  .form-container {
+    width: 92%;
+    margin: 25px auto;
+    padding: 22px 18px;
+  }
+
+  .form-container h1 {
+    font-size: 24px;
+  }
+
+  .assignment-form button,
+  .cancel-link {
+    display: block;
+    width: 100%;
+    height: 44px;
+    margin: 12px 0 0;
+  }
+
+  dialog {
+    padding: 20px;
+  }
+
+  .site-footer {
+    padding: 17px 10px;
+    font-size: 14px;
+  }
+
 }
