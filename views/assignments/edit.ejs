@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= title %> | StudyTrack
+    </title>
+
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+
+</head>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+        <main class="form-container">
+
+            <h1>Edit Assignment</h1>
+
+            <p>Update your assignment details below.</p>
+
+            <form action="/assignments/<%= assignment._id %>/edit" method="POST">
+
+                <label for="title">Assignment Title</label>
+                <input type="text" id="title" name="title" value="<%= assignment.title %>" required>
+
+                <label for="course">Course</label>
+                <input type="text" id="course" name="course" value="<%= assignment.course %>" required>
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description" required><%= assignment.description %></textarea>
+
+                <label for="dueDate">Due Date</label>
+                <input type="date" id="dueDate" name="dueDate"
+                    value="<%= assignment.dueDate.toISOString().slice(0, 10) %>" required>
+
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority">
+
+                    <option value="Low" <%=assignment.priority==='Low' ? 'selected' : '' %>>
+                        Low
+                    </option>
+
+                    <option value="Medium" <%=assignment.priority==='Medium' ? 'selected' : '' %>>
+                        Medium
+                    </option>
+
+                    <option value="High" <%=assignment.priority==='High' ? 'selected' : '' %>>
+                        High
+                    </option>
+
+                </select>
+
+                <label for="status">Status</label>
+                <select id="status" name="status">
+
+                    <option value="Not Started" <%=assignment.status==='Not Started' ? 'selected' : '' %>>
+                        Not Started
+                    </option>
+
+                    <option value="In Progress" <%=assignment.status==='In Progress' ? 'selected' : '' %>>
+                        In Progress
+                    </option>
+
+                    <option value="Completed" <%=assignment.status==='Completed' ? 'selected' : '' %>>
+                        Completed
+                    </option>
+
+                </select>
+
+                <button type="submit">Update Assignment</button>
+
+                <a href="/assignments">Cancel</a>
+
+            </form>
+
+        </main>
+
+        <%- include('../partials/footer') %>
+
+</body>
+
+</html>

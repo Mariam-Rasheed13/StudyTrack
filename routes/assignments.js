@@ -1,5 +1,10 @@
 var express = require('express');
 var router = express.Router();
+var express = require('express');
+var router = express.Router();
+
+// Import the error handler.
+var createError = require('http-errors');
 
 // Import the Assignment model.
 var Assignment = require('../models/Assignment');
@@ -26,6 +31,24 @@ router.get('/new', function (req, res, next) {
   });
 });
 
+// Display the Edit Assignment form.
+router.get('/:id/edit', function (req, res, next) {
+  Assignment.findById(req.params.id)
+    .then(function (assignment) {
+      if (!assignment) {
+        return next(createError(404));
+      }
+
+      res.render('assignments/edit', {
+        title: 'Edit Assignment',
+        assignment: assignment
+      });
+    })
+    .catch(function (error) {
+      next(error);
+    });
+});
+
 // Save a new assignment to MongoDB.
 router.post('/', function (req, res, next) {
   var assignment = new Assignment({
@@ -40,6 +63,34 @@ router.post('/', function (req, res, next) {
   assignment.save()
     .then(function () {
       res.redirect('/assignments');
+    })
+    .catch(function (error) {
+      next(error);
+    });
+});
+
+// Update an existing assignment in MongoDB.
+router.post('/:id/edit', function (req, res, next) {
+  Assignment.findById(req.params.id)
+    .then(function (assignment) {
+      if (!assignment) {
+        return next(createError(404));
+      }
+
+      assignment.title = req.body.title;
+      assignment.course = req.body.course;
+      assignment.description = req.body.description;
+      assignment.dueDate = req.body.dueDate;
+      assignment.priority = req.body.priority;
+      assignment.status = req.body.status;
+
+      assignment.save()
+        .then(function () {
+          res.redirect('/assignments');
+        })
+        .catch(function (error) {
+          next(error);
+        });
     })
     .catch(function (error) {
       next(error);
