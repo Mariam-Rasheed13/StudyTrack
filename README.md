@@ -55,10 +55,8 @@ StudyTrack/
 |   |– Assignment.js
 |– public/
 |   |– javascripts/
-|   |   |– bootstrap/
 |   |       |– bootstrap.bundle.min.js
 |   |– stylesheets/
-|   |   |– bootstrap/
 |   |   |   |– bootstrap.min.css
 |   |   |– style.css
 |– routes/
