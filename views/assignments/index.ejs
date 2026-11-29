@@ -72,7 +72,32 @@
                                     </a>
 
                                     <form action="/assignments/<%= assignment._id %>/delete" method="POST">
-                                        <button type="submit">Delete</button>
+
+                                        <button type="button"
+                                            onclick="document.getElementById('delete-dialog-<%= assignment._id %>').showModal()">
+                                            Delete
+                                        </button>
+
+                                        <dialog id="delete-dialog-<%= assignment._id %>">
+
+                                            <h2>Confirm Deletion</h2>
+
+                                            <p>
+                                                Are you sure you want to delete this assignment?
+                                                This action cannot be undone.
+                                            </p>
+
+                                            <button type="button"
+                                                onclick="document.getElementById('delete-dialog-<%= assignment._id %>').close()">
+                                                Cancel
+                                            </button>
+
+                                            <button type="submit">
+                                                Delete Assignment
+                                            </button>
+
+                                        </dialog>
+
                                     </form>
                                 </td>
                             </tr>
