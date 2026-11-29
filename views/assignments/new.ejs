@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= title %> | StudyTrack
+    </title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+</head>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+        <main class="form-container">
+
+            <h1>Add a New Assignment</h1>
+
+            <p>Enter your assignment details below.</p>
+
+            <form action="/assignments" method="POST">
+
+                <label for="title">Assignment Title</label>
+                <input type="text" id="title" name="title" required>
+
+                <label for="course">Course</label>
+                <input type="text" id="course" name="course" required>
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description" required></textarea>
+
+                <label for="dueDate">Due Date</label>
+                <input type="date" id="dueDate" name="dueDate" required>
+
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority">
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                </select>
+
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    <option value="Not Started" selected>Not Started</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+
+                <button type="submit">Save Assignment</button>
+
+                <a href="/assignments">Cancel</a>
+
+            </form>
+
+        </main>
+
+        <%- include('../partials/footer') %>
+
+</body>
+
+</html>

@@ -1,11 +1,42 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-  <body>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
-  </body>
+
+<head>
+  <title>
+    <%= title %> | StudyTrack
+  </title>
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+</head>
+
+<body>
+  <%- include('partials/header') %>
+
+    <main class="home-container">
+
+      <section class="home-content">
+
+        <h1>
+          Welcome to StudyTrack!
+        </h1>
+
+        <p>Stay organized and keep track of all your assignments in one convenient place.
+        </p>
+
+        <p>
+          Manage your coursework, monitor upcoming deadlines,
+          and keep track of your progress throughout the semester.
+        </p>
+
+        <a href="/assignments" class="primary-button">
+          View Assignments
+        </a>
+
+      </section>
+
+    </main>
+
+    <%- include('partials/footer') %>
+
+</body>
+
 </html>
