@@ -1,7 +1,5 @@
 var express = require('express');
 var router = express.Router();
-var express = require('express');
-var router = express.Router();
 
 // Import the error handler.
 var createError = require('http-errors');
@@ -91,6 +89,21 @@ router.post('/:id/edit', function (req, res, next) {
         .catch(function (error) {
           next(error);
         });
+    })
+    .catch(function (error) {
+      next(error);
+    });
+});
+
+// Delete an assignment from MongoDB.
+router.post('/:id/delete', function (req, res, next) {
+  Assignment.findByIdAndDelete(req.params.id)
+    .then(function (assignment) {
+      if (!assignment) {
+        return next(createError(404));
+      }
+
+      res.redirect('/assignments');
     })
     .catch(function (error) {
       next(error);

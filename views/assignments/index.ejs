@@ -71,9 +71,9 @@
                                         Edit
                                     </a>
 
-                                    <button type="button">
-                                        Delete
-                                    </button>
+                                    <form action="/assignments/<%= assignment._id %>/delete" method="POST">
+                                        <button type="submit">Delete</button>
+                                    </form>
                                 </td>
                             </tr>
                             <% }); %>
