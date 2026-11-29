@@ -448,6 +448,8 @@ dialog button {
 .assignment-form button,
 .cancel-link {
   display: inline-block;
+  vertical-align: top;
+  appearance: none;
   width: 165px;
   height: 44px;
   line-height: 42px;
@@ -621,7 +623,7 @@ dialog button {
     gap: 10px;
     width: 100%;
     padding: 11px 0;
-    border-bottom: 1px solid #9ec6ec;
+    border-bottom: none;
     font-size: 13px;
     text-align: left;
     overflow-wrap: anywhere;

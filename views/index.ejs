@@ -7,7 +7,11 @@
   <title>
     <%= title %> | StudyTrack
   </title>
-  <link rel='stylesheet' href='/stylesheets/style.css' />
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="/stylesheets/bootstrap.min.css">
+
+  <!-- StudyTrack custom CSS -->
+  <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 
 <body>
@@ -52,7 +56,7 @@
 
         </div>
 
-        <a href="/assignments" class="primary-button">
+        <a href="/assignments" class="btn btn-primary primary-button">
           View Assignments
         </a>
 
@@ -61,6 +65,9 @@
     </main>
 
     <%- include('partials/footer') %>
+
+      <!-- Bootstrap JavaScript bundle -->
+      <script src="/javascripts/bootstrap.bundle.min.js"></script>
 
 </body>
 
